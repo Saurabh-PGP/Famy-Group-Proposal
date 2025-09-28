@@ -1,0 +1,588 @@
+<!-- Chosen Palette: Professional Blue & Grey -->
+<!-- Application Structure Plan: A single-page, scrollable proposal using a sticky nav. Key sections are presented using revolving tiles (flip-cards) to keep the layout clean and dynamic, guiding the user through a clear narrative from diagnostic (Part A) to scale roadmap (Part B). -->
+<!-- Visualization & Content Choices: Data is qualitative. Goal: Organize & Inform. Method: Interactive HTML revolving tiles and static content. Icons (Font Awesome) for visual cues. No charts needed. Justification: This structure breaks down dense proposal text into digestible, revolving chunks, making it easier for a busy executive to scan and then dive into details. NO SVG/Mermaid used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal for Famy Group - PGP Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* light gray background */
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #2563eb; /* blue-600 */
+        }
+        .modal {
+            transition: opacity 0.25s ease;
+        }
+        .modal-content {
+            transition: transform 0.25s ease;
+        }
+        .flip-card {
+            perspective: 1000px;
+            height: 100%;
+            min-height: 200px; /* Ensure minimum height for content */
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            background-color: #fff;
+            border: 1px solid #e2e8f0;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+            text-align: left;
+            justify-content: flex-start;
+            padding-top: 1rem;
+        }
+        .flip-card-back ul {
+            list-style-type: disc;
+            padding-left: 1.25rem;
+            font-size: 0.875rem; /* text-sm */
+            line-height: 1.4;
+        }
+        .modal-content {
+            max-height: 90vh; /* Prevents modal from exceeding screen height */
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-center items-center">
+            <div class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#approach" class="nav-link text-slate-600">Our Approach</a>
+                <a href="#part-a" class="nav-link text-slate-600">Part A: Diagnostic</a>
+                <a href="#part-b" class="nav-link text-slate-600">Part B: Org Design</a>
+                <a href="#commercials" class="nav-link text-slate-600">Commercials</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="bg-blue-50 py-20 border-b border-blue-200">
+            <div class="container mx-auto px-6 text-center">
+                <p class="text-xl font-semibold text-blue-700 mb-1">ProGrowth People Solutions</p>
+                <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Strategic HR Foundation & Organizational Roadmap</h1>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    This integrated proposal provides both risk mitigation through a complete HR Diagnostic and a clear future-proof roadmap through a scalable Organizational Design Strategy.
+                </p>
+            </div>
+        </section>
+
+        <div class="container mx-auto px-6 py-16">
+            <section id="about" class="mb-16">
+                 <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6">About ProGrowth People Solutions</h2>
+                    <p class="text-slate-600 leading-relaxed mb-8">
+                        We are a boutique HR solutions and services firm specializing in helping high-growth organizations build robust and scalable People functions. We act as an extension of your team, taking ownership of the HR agenda from strategy to execution.
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                             <i class="fas fa-lightbulb text-3xl text-blue-600 mb-3"></i>
+                            <h3 class="font-semibold text-lg mb-2">HR Expertise</h3>
+                            <p class="text-sm text-slate-500">Top-tier HR expertise tailored for the unique context of high-growth portfolio companies.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                            <i class="fas fa-rocket text-3xl text-blue-600 mb-3"></i>
+                            <h3 class="font-semibold text-lg mb-2">Strategy & Execution</h3>
+                            <p class="text-sm text-slate-500">We don't just advise; we roll up our sleeves to implement solutions and deliver measurable results.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                           <i class="fas fa-chart-line text-3xl text-blue-600 mb-3"></i>
+                            <h3 class="font-semibold text-lg mb-2">Focus on Results</h3>
+                            <p class="text-sm text-slate-500">Our work is tied to tangible business outcomes that impact your organization's growth trajectory.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="approach" class="mb-16">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-slate-900">An Integrated Methodology (6-8 Weeks)</h2>
+                    <p class="mt-2 text-slate-600 max-w-2xl mx-auto">Our engagement unifies the critical tasks of Risk Mitigation and Future-Proofing for sustainable scaling.</p>
+                </div>
+                <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-blue-50">
+                                <i class="fas fa-shield-alt text-4xl text-blue-700 mb-3"></i>
+                                <h3 class="text-xl font-bold text-blue-800 mb-2">Part A: Diagnostic & Risk Mitigation</h3>
+                                <p class="text-xs text-slate-600 mt-2">Hover to see details</p>
+                            </div>
+                            <div class="flip-card-back bg-blue-100">
+                                <h4 class="font-bold text-lg text-blue-800 mb-2">Strategic Focus & Execution</h4>
+                                <ul class="space-y-2">
+                                    <li>Strategic Focus: Establishing a compliant foundation by eliminating current legal and financial liabilities.</li>
+                                    <li>PGP Execution Detail: We use a 'Hire-to-Retire' audit methodology, conducting 1:1 stakeholder interviews to quantify risks and potential financial exposure.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-green-50">
+                                <i class="fas fa-sitemap text-4xl text-green-700 mb-3"></i>
+                                <h3 class="text-xl font-bold text-green-800 mb-2">Part B: Organizational Strategy & Design</h3>
+                                <p class="text-xs text-slate-600 mt-2">Hover to see details</p>
+                            </div>
+                            <div class="flip-card-back bg-green-100">
+                                <h4 class="font-bold text-lg text-green-800 mb-2">Strategic Focus & Execution</h4>
+                                <ul class="space-y-2">
+                                    <li>Strategic Focus: Defining the organizational architecture, talent requirements, and cost structure for 3x revenue growth.</li>
+                                    <li>PGP Execution Detail: We apply zero-based design, benchmarking against industry peers, and modeling a precise, phased Org Design Roadmap to scale efficiently to ₹100 Cr MRR.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="part-a" class="mb-16">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-slate-900">Part A: HR Process Diagnostic (Risk Mitigation)</h2>
+                    <p class="mt-2 text-slate-600">Identifying and quantifying risks across the "as-is" state of the People function.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-users text-3xl text-blue-600 mb-3"></i>
+                                <h3 class="font-semibold text-lg">Talent Acquisition</h3>
+                                <p class="text-xs text-slate-500 mt-1">Hover to see details</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h4 class="font-bold text-lg text-blue-600 mb-2">Talent Acquisition</h4>
+                                <ul class="space-y-1">
+                                    <li>Headcount planning and budgeting process</li>
+                                    <li>Requisition-to-offer workflows and approval matrices</li>
+                                    <li>Interviewing blueprints and standardized evaluation methods</li>
+                                    <li>Candidate experience and communication protocols</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-sync-alt text-3xl text-blue-600 mb-3"></i>
+                                <h3 class="font-semibold text-lg">Employee Lifecycle</h3>
+                                <p class="text-xs text-slate-500 mt-1">Hover to see details</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h4 class="font-bold text-lg text-blue-600 mb-2">Employee Lifecycle Management</h4>
+                                <ul class="space-y-1">
+                                    <li>KYC documentation collection and storage</li>
+                                    <li>Onboarding process effectiveness</li>
+                                    <li>Compliance adherence for new joiners</li>
+                                    <li>Probation and confirmation process</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-chart-bar text-3xl text-blue-600 mb-3"></i>
+                                <h3 class="font-semibold text-lg">Performance & Compensation</h3>
+                                <p class="text-xs text-slate-500 mt-1">Hover to see details</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h4 class="font-bold text-lg text-blue-600 mb-2">Performance & Compensation</h4>
+                                <ul class="space-y-1">
+                                    <li>Goal setting practices (OKRs/KPIs)</li>
+                                    <li>Performance review cycles and methodologies</li>
+                                    <li>Compensation benchmarking and philosophy</li>
+                                    <li>Job evaluation and role grading methodologies</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-calculator text-3xl text-blue-600 mb-3"></i>
+                                <h3 class="font-semibold text-lg">HR Operations & Finance</h3>
+                                <p class="text-xs text-slate-500 mt-1">Hover to see details</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h4 class="font-bold text-lg text-blue-600 mb-2">HR Operations & Finance</h4>
+                                <ul class="space-y-1">
+                                    <li>HR data integrity and reporting accuracy</li>
+                                    <li>HR budget management and utilization tracking</li>
+                                    <li>Vendor contract review (payroll, recruiting)</li>
+                                    <li>HR tech stack utilization and efficiency</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-door-open text-3xl text-blue-600 mb-3"></i>
+                                <h3 class="font-semibold text-lg">Exit Management & Relations</h3>
+                                <p class="text-xs text-slate-500 mt-1">Hover to see details</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h4 class="font-bold text-lg text-blue-600 mb-2">Exit Management & Relations</h4>
+                                <ul class="space-y-1">
+                                    <li>Exit process effectiveness (clearance, F&F settlement)</li>
+                                    <li>Asset recovery protocols</li>
+                                    <li>Grievance handling and conflict resolution mechanisms</li>
+                                    <li>Exit interview process and data analysis</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-gavel text-3xl text-blue-600 mb-3"></i>
+                                <h3 class="font-semibold text-lg">Policy & Compliance</h3>
+                                <p class="text-xs text-slate-500 mt-1">Hover to see details</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h4 class="font-bold text-lg text-blue-600 mb-2">Policy & Compliance</h4>
+                                <ul class="space-y-1">
+                                    <li>Review of key policies (Leave, Travel, Reimbursement, Disciplinary)</li>
+                                    <li>Alignment with central and state labor laws</li>
+                                    <li>Statutory compliance check (PF, ESIC, PT, Shops & Establishments)</li>
+                                    <li>POSH compliance and committee setup</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="mt-8 text-center bg-blue-50 border border-blue-200 p-6 rounded-lg">
+                    <h4 class="font-bold text-xl text-blue-800 mb-3">Part A Deliverables (Risk Mitigation)</h4>
+                    <ul class="text-blue-700 space-y-2 text-lg grid md:grid-cols-3 gap-4">
+                        <li class="flex items-center justify-center"><i class="fas fa-file-alt mr-2"></i>Current Process Maps</li>
+                        <li class="flex items-center justify-center"><i class="fas fa-exclamation-triangle mr-2"></i>Gaps & Inefficiencies Report</li>
+                        <li class="flex items-center justify-center"><i class="fas fa-dollar-sign mr-2"></i>Potential Risks Assessment</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="part-b" class="mb-16">
+                 <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-slate-900">Part B: Organizational Design Strategy (Growth Roadmap)</h2>
+                    <p class="mt-2 text-slate-600">Creating a pragmatic, forward-looking structure to scale to ₹100 Cr MRR.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-6">
+                     <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-search text-3xl text-blue-600 mb-3"></i>
+                                <h3 class="font-semibold text-lg">Current Org Design Analysis</h3>
+                                <p class="text-xs text-slate-500 mt-1">Hover to see details</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h4 class="font-bold text-lg text-blue-600 mb-2">Current Org Design Analysis</h4>
+                                <ul class="space-y-1">
+                                    <li>Review existing organizational structure, spans of control, and layers</li>
+                                    <li>Analyze functional roles and responsibilities</li>
+                                    <li>Identify current bottlenecks, overlaps, and single points of failure</li>
+                                    <li>Assess if the current structure supports strategic objectives</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-drafting-compass text-3xl text-blue-600 mb-3"></i>
+                                <h3 class="font-semibold text-lg">Future-State Design & Modeling</h3>
+                                <p class="text-xs text-slate-500 mt-1">Hover to see details</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h4 class="font-bold text-lg text-blue-600 mb-2">Future-State Design & Modeling</h4>
+                                <ul class="space-y-1">
+                                    <li>Propose an ideal organizational design for the ₹100 Cr MRR target</li>
+                                    <li>Design optimal functional allocation and departmental structure</li>
+                                    <li>Model reporting lines and team compositions for scalability</li>
+                                    <li>Scenario planning for different growth trajectories</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-user-tie text-3xl text-blue-600 mb-3"></i>
+                                <h3 class="font-semibold text-lg">Critical Roles & Talent Mapping</h3>
+                                <p class="text-xs text-slate-500 mt-1">Hover to see details</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h4 class="font-bold text-lg text-blue-600 mb-2">Critical Roles & Talent Mapping</h4>
+                                <ul class="space-y-1">
+                                    <li>Identify all mission-critical roles for the next 12-24 months</li>
+                                    <li>Define ideal skill sets, experience, and competencies for these roles</li>
+                                    <li>Establish grade structures and compensation guardrails</li>
+                                    <li>Prioritize hiring sequence for maximum impact</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-road text-3xl text-blue-600 mb-3"></i>
+                                <h3 class="font-semibold text-lg">Org Design Roadmap</h3>
+                                <p class="text-xs text-slate-500 mt-1">Hover to see details</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h4 class="font-bold text-lg text-blue-600 mb-2">Org Design Roadmap</h4>
+                                <ul class="space-y-1">
+                                    <li>Develop a phased, 2-3 year implementation plan</li>
+                                    <li>Detail steps, milestones, and headcount projections for each phase</li>
+                                    <li>Outline communication and change management plan</li>
+                                    <li>Provide a clear path from the current state to the future-state design</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="mt-8 text-center bg-blue-50 border border-blue-200 p-6 rounded-lg">
+                    <h4 class="font-bold text-xl text-blue-800 mb-3">Part B Deliverables (Growth Roadmap)</h4>
+                    <ul class="text-blue-700 space-y-2 text-lg grid md:grid-cols-3 gap-4">
+                        <li class="flex items-center justify-center"><i class="fas fa-chart-area mr-2"></i>Future-State Org Design Chart</li>
+                        <li class="flex items-center justify-center"><i class="fas fa-calendar-alt mr-2"></i>2-3 Year Org Design Roadmap</li>
+                        <li class="flex items-center justify-center"><i class="fas fa-bullseye mr-2"></i>Critical Role Profiles (Top 5-7)</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="commercials" class="mb-16">
+                 <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-lg border border-slate-200">
+                    <h2 class="text-3xl font-bold text-center mb-8">Engagement Details & Commercials</h2>
+                    <div class="divide-y divide-slate-200">
+                        <div class="py-4 grid md:grid-cols-3 gap-4">
+                            <strong class="text-slate-600">Contract Duration</strong>
+                            <p class="col-span-2 text-slate-800">6 to 8 Weeks (Fixed Output)</p>
+                        </div>
+                        <div class="py-4 grid md:grid-cols-3 gap-4">
+                            <strong class="text-slate-600">PGP Team</strong>
+                            <div class="col-span-2 text-slate-800">
+                                <p><span class="font-semibold text-blue-600">Part A (Diagnostic):</span> Lead - 1 People Partner, supported by Saurabh Nigam (Founder & CEO).</p>
+                                <p><span class="font-semibold text-blue-600">Part B (Org Design):</span> Lead - Saurabh Nigam, supported by 1 People Partner.</p>
+                            </div>
+                        </div>
+                         <div class="py-4 grid md:grid-cols-3 gap-4">
+                            <strong class="text-slate-600">Total Project Fee</strong>
+                            <p class="col-span-2 text-slate-900 font-bold text-2xl">INR 10,00,000 <span class="text-base font-normal text-slate-500">(exclusive of GST)</span></p>
+                        </div>
+                        <div class="py-4 grid md:grid-cols-3 gap-4">
+                            <strong class="text-slate-600">Payment Terms</strong>
+                            <div class="col-span-2 text-slate-800 space-y-2">
+                                <p><strong>Installment 1 (Signing):</strong> INR 2,00,000</p>
+                                <p><strong>Installment 2 (4 Weeks):</strong> INR 4,00,000</p>
+                                <p><strong>Installment 3 (8 Weeks/Completion):</strong> INR 4,00,000 (Whichever is earlier)</p>
+                                <p class="text-sm text-slate-500 mt-1">Invoices will be payable within 15 days of the invoice date.</p>
+                            </div>
+                        </div>
+                         <div class="py-4 grid md:grid-cols-3 gap-4">
+                            <strong class="text-slate-600">Logistics</strong>
+                            <p class="col-span-2 text-slate-800">Any necessary travel (if required and approved) will be borne by the client.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="conclusion" class="text-center bg-slate-50 p-10 rounded-lg border border-slate-200">
+                 <h2 class="text-3xl font-bold text-slate-900 mb-6">Conclusion</h2>
+                 <p class="text-slate-600 max-w-3xl mx-auto leading-relaxed mb-8">This integrated diagnostic and design project offers a crucial investment in scaling the portfolio organization successfully. By providing both the necessary risk mitigation and a clear strategic roadmap to achieve the ₹100 Cr MRR target, we ensure your future growth is built on a solid foundation. We look forward to partnering with Famy Group on this initiative.</p>
+                 <div class="inline-block bg-white p-6 rounded-lg shadow-md border border-blue-300">
+                    <h3 class="font-bold text-xl text-blue-700 mb-1">Saurabh Nigam</h3>
+                    <p class="text-sm text-slate-600">Founder & CEO, ProGrowth People Solutions</p>
+                    <p class="text-sm text-slate-600 mt-2">Mobile: +91 9643922095</p>
+                    <p class="text-sm text-slate-600">Email: saurabh@progrowthpeople.com</p>
+                 </div>
+            </section>
+        </div>
+
+    </main>
+    
+    <!-- Modals (Kept for completeness but unused due to flip-card conversion) -->
+    <div id="modal-ta" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-8 max-w-lg w-full transform scale-95">
+            <h3 class="text-2xl font-bold mb-4 text-blue-600 flex items-center"><i class="fas fa-users mr-3"></i>Talent Acquisition</h3>
+            <ul class="list-disc list-inside space-y-2 text-slate-600">
+                <li>Headcount planning and budgeting process</li>
+                <li>Requisition-to-offer workflows and approval matrices</li>
+                <li>Interviewing blueprints and standardized evaluation methods</li>
+                <li>Candidate experience and communication protocols</li>
+                <li>Offer success ratios and analysis</li>
+            </ul>
+            <button class="modal-close mt-6 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">Close</button>
+        </div>
+    </div>
+    
+    <div id="modal-lifecycle" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-8 max-w-lg w-full transform scale-95">
+            <h3 class="text-2xl font-bold mb-4 text-blue-600 flex items-center"><i class="fas fa-sync-alt mr-3"></i>Employee Lifecycle Management</h3>
+            <ul class="list-disc list-inside space-y-2 text-slate-600">
+                <li>KYC documentation collection, verification, and storage</li>
+                <li>Onboarding process effectiveness (Day 1, Week 1, Month 1)</li>
+                <li>Compliance adherence for new joiners (PF, ESIC, LWF registrations)</li>
+                <li>Probation and confirmation process</li>
+                <li>Employee data management and accuracy</li>
+            </ul>
+            <button class="modal-close mt-6 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">Close</button>
+        </div>
+    </div>
+    
+     <div id="modal-perf-comp" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-8 max-w-lg w-full transform scale-95">
+            <h3 class="text-2xl font-bold mb-4 text-blue-600 flex items-center"><i class="fas fa-chart-bar mr-3"></i>Performance & Compensation</h3>
+            <ul class="list-disc list-inside space-y-2 text-slate-600">
+                <li>Goal setting practices (e.g., OKRs, KPIs)</li>
+                <li>Performance review cycles and methodologies</li>
+                <li>Compensation benchmarking and philosophy</li>
+                <li>Job evaluation and role grading methodologies</li>
+                <li>Incentive and bonus structures</li>
+            </ul>
+            <button class="modal-close mt-6 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">Close</button>
+        </div>
+    </div>
+
+     <div id="modal-ops-fin" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-8 max-w-lg w-full transform scale-95">
+            <h3 class="text-2xl font-bold mb-4 text-blue-600 flex items-center"><i class="fas fa-calculator mr-3"></i>HR Operations & Finance</h3>
+            <ul class="list-disc list-inside space-y-2 text-slate-600">
+                <li>HR data integrity and reporting accuracy</li>
+                <li>HR budget management and utilization tracking</li>
+                <li>Vendor contract review (payroll, recruiting, insurance)</li>
+                <li>HR tech stack utilization and efficiency (HRIS, ATS)</li>
+                <li>Payroll process accuracy and timeliness</li>
+            </ul>
+            <button class="modal-close mt-6 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">Close</button>
+        </div>
+    </div>
+
+    <div id="modal-exit" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-8 max-w-lg w-full transform scale-95">
+            <h3 class="text-2xl font-bold mb-4 text-blue-600 flex items-center"><i class="fas fa-door-open mr-3"></i>Exit Management & Employee Relations</h3>
+            <ul class="list-disc list-inside space-y-2 text-slate-600">
+                <li>Exit process effectiveness (clearance, F&F settlement)</li>
+                <li>Asset recovery protocols</li>
+                <li>Grievance handling and conflict resolution mechanisms</li>
+                <li>Employee relations case management</li>
+                <li>Exit interview process and data analysis</li>
+            </ul>
+            <button class="modal-close mt-6 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">Close</button>
+        </div>
+    </div>
+
+    <div id="modal-policy" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-8 max-w-lg w-full transform scale-95">
+            <h3 class="text-2xl font-bold mb-4 text-blue-600 flex items-center"><i class="fas fa-gavel mr-3"></i>Policy & Compliance</h3>
+            <ul class="list-disc list-inside space-y-2 text-slate-600">
+                <li>Review of key policies (Leave, Travel, Reimbursement, Code of Conduct, Disciplinary)</li>
+                <li>Alignment with current central and state labor laws</li>
+                <li>Statutory compliance check (PF, ESIC, PT, Shops & Establishments)</li>
+                <li>POSH compliance and committee setup</li>
+                <li>Data privacy and confidentiality policies</li>
+            </ul>
+            <button class="modal-close mt-6 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">Close</button>
+        </div>
+    </div>
+
+    <div id="modal-current-design" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-8 max-w-lg w-full transform scale-95">
+            <h3 class="text-2xl font-bold mb-4 text-blue-600 flex items-center"><i class="fas fa-search mr-3"></i>Current Org Design Analysis</h3>
+            <ul class="list-disc list-inside space-y-2 text-slate-600">
+                <li>Review existing organizational structure, spans of control, and layers</li>
+                <li>Analyze functional roles and responsibilities</li>
+                <li>Identify current bottlenecks, overlaps, and single points of failure</li>
+                <li>Assess if the current structure supports strategic objectives</li>
+            </ul>
+            <button class="modal-close mt-6 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">Close</button>
+        </div>
+    </div>
+    
+    <div id="modal-future-design" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-8 max-w-lg w-full transform scale-95">
+            <h3 class="text-2xl font-bold mb-4 text-blue-600 flex items-center"><i class="fas fa-drafting-compass mr-3"></i>Future-State Design & Modeling</h3>
+            <ul class="list-disc list-inside space-y-2 text-slate-600">
+                <li>Propose an ideal organizational design for the ₹100 Cr MRR target</li>
+                <li>Design optimal functional allocation and departmental structure</li>
+                <li>Model reporting lines and team compositions for scalability</li>
+                <li>Scenario planning for different growth trajectories</li>
+            </ul>
+            <button class="modal-close mt-6 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">Close</button>
+        </div>
+    </div>
+
+    <div id="modal-roles" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-8 max-w-lg w-full transform scale-95">
+            <h3 class="text-2xl font-bold mb-4 text-blue-600 flex items-center"><i class="fas fa-user-tie mr-3"></i>Critical Roles & Talent Mapping</h3>
+            <ul class="list-disc list-inside space-y-2 text-slate-600">
+                <li>Identify all mission-critical roles for the next 12-24 months</li>
+                <li>Define ideal skill sets, experience, and competencies for these roles</li>
+                <li>Establish grade structures and compensation guardrails</li>
+                <li>Prioritize hiring sequence for maximum impact</li>
+            </ul>
+            <button class="modal-close mt-6 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">Close</button>
+        </div>
+    </div>
+
+    <div id="modal-roadmap" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-8 max-w-lg w-full transform scale-95">
+            <h3 class="text-2xl font-bold mb-4 text-blue-600 flex items-center"><i class="fas fa-road mr-3"></i>Org Design Roadmap</h3>
+            <ul class="list-disc list-inside space-y-2 text-slate-600">
+                <li>Develop a phased, 2-3 year implementation plan</li>
+                <li>Detail steps, milestones, and headcount projections for each phase</li>
+                <li>Outline communication and change management plan</li>
+                <li>Provide a clear path from the current state to the future-state design</li>
+            </ul>
+            <button class="modal-close mt-6 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">Close</button>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Functionality for revolving flip-cards (all tiles)
+            // Note: Clickable cards are not present in this version, all are hover flip-cards
+            const flipCards = document.querySelectorAll('.flip-card');
+            flipCards.forEach(card => {
+                // Ensure card is accessible (no extra JS needed as CSS handles hover flip)
+            });
+
+            // Note: Modals and modal-related JS are now technically redundant as all tiles are flip-cards, 
+            // but keeping the functions/divs for reference/future scope.
+        });
+    </script>
+</body>
+</html>
